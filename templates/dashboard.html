@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Security Ticket Bot{% endblock %}
+
+{% block content %}
+<div class="row mb-30">
+    <div class="col-md-3 mb-4">
+        <div class="stat-box">
+            <div class="stat-number">{{ stats.total_tickets }}</div>
+            <div class="stat-label">Total Tickets</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #d93025;">{{ stats.open }}</div>
+            <div class="stat-label">Open</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #fbbc04;">{{ stats.in_progress }}</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #188038;">{{ stats.resolved }}</div>
+            <div class="stat-label">Resolved</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-exclamation-triangle"></i> Priority Distribution
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="badge priority-critical" style="width: 60px;">CRITICAL</span>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: {{ (stats.critical / stats.total_tickets * 100) if stats.total_tickets > 0 else 0 }}%"></div>
+                        </div>
+                    </div>
+                    <span class="ms-3 fw-bold">{{ stats.critical }}</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="badge priority-high" style="width: 60px;">HIGH</span>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: {{ (stats.high / stats.total_tickets * 100) if stats.total_tickets > 0 else 0 }}%"></div>
+                        </div>
+                    </div>
+                    <span class="ms-3 fw-bold">{{ stats.high }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-graph-up"></i> Daily Statistics
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div style="font-size: 2rem; color: #1a73e8; font-weight: bold;">{{ stats.today_created }}</div>
+                        <div style="color: #999; font-size: 0.85rem;">Created Today</div>
+                    </div>
+                    <div class="col-4">
+                        <div style="font-size: 2rem; color: #188038; font-weight: bold;">{{ stats.resolved }}</div>
+                        <div style="color: #999; font-size: 0.85rem;">Resolved</div>
+                    </div>
+                    <div class="col-4">
+                        <div style="font-size: 2rem; color: #d93025; font-weight: bold;">{{ sla_breaches }}</div>
+                        <div style="color: #999; font-size: 0.85rem;">SLA Breaches</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <a href="/ticket/new" class="btn btn-primary me-2">
+                    <i class="bi bi-plus-circle"></i> Create Ticket
+                </a>
+                <a href="/tickets" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-list-check"></i> View All Tickets
+                </a>
+                <a href="/reports" class="btn btn-outline-primary">
+                    <i class="bi bi-file-earmark-pdf"></i> Generate Report
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

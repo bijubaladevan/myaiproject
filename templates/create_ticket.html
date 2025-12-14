@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Create Ticket - Security Ticket Bot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2 class="mb-4"><i class="bi bi-plus-circle"></i> Create New Ticket</h2>
+
+        {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-bold">Ticket Title *</label>
+                        <input type="text" class="form-control" id="title" name="title" required placeholder="Brief description of the issue">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-bold">Description *</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required placeholder="Detailed description of the security issue"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="priority" class="form-label fw-bold">Priority *</label>
+                            <select class="form-select" id="priority" name="priority" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="location" class="form-label fw-bold">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" placeholder="e.g., Main Gate, Server Room">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="category" class="form-label fw-bold">Category</label>
+                            <select class="form-select" id="category" name="category">
+                                <option value="">Select Category</option>
+                                <option value="access_control">Access Control</option>
+                                <option value="surveillance">Surveillance</option>
+                                <option value="alarm">Alarm System</option>
+                                <option value="incident">Incident Report</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="tags" class="form-label fw-bold">Tags</label>
+                            <input type="text" class="form-control" id="tags" name="tags" placeholder="Comma-separated tags">
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Create Ticket
+                        </button>
+                        <a href="/tickets" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-info-circle"></i> Help
+            </div>
+            <div class="card-body" style="font-size: 0.9rem;">
+                <strong>Priority Levels:</strong>
+                <ul class="mt-2 mb-3">
+                    <li><span class="badge priority-low">LOW</span> - Non-urgent</li>
+                    <li><span class="badge priority-medium">MEDIUM</span> - Should address soon</li>
+                    <li><span class="badge priority-high">HIGH</span> - Urgent</li>
+                    <li><span class="badge priority-critical">CRITICAL</span> - Immediate action</li>
+                </ul>
+
+                <strong>Tips:</strong>
+                <ul class="mt-2">
+                    <li>Be specific in your title</li>
+                    <li>Include relevant details in description</li>
+                    <li>Use appropriate priority level</li>
+                    <li>Add location if applicable</li>
+                    <li>Use tags for better organization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

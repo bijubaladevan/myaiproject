@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Security Ticket Bot{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-file-earmark-pdf"></i> Reports</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number">{{ report.summary.total_tickets }}</div>
+            <div class="stat-label">Total Tickets</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #d93025;">{{ report.summary.open }}</div>
+            <div class="stat-label">Open</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #fbbc04;">{{ report.top_priorities.critical }}</div>
+            <div class="stat-label">Critical</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #d93025;">{{ report.sla_breaches }}</div>
+            <div class="stat-label">SLA Breaches</div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">
+        <i class="bi bi-graph-up"></i> Summary
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <strong>Report Generated:</strong><br>
+                {{ report.generated_at | replace('T', ' ') }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>Created Today:</strong><br>
+                {{ report.summary.today_created }} tickets
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>In Progress:</strong><br>
+                {{ report.summary.in_progress }} tickets
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>Resolved:</strong><br>
+                {{ report.summary.resolved }} tickets
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if open_tickets %}
+<div class="card mb-4">
+    <div class="card-header fw-bold">
+        <i class="bi bi-exclamation-circle"></i> Open Tickets ({{ open_tickets|length }})
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Assigned To</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in open_tickets[:10] %}
+                    <tr>
+                        <td>#{{ ticket.id }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>
+                            <span class="badge priority-{{ ticket.priority.value }}">
+                                {{ ticket.priority.value.upper() }}
+                            </span>
+                        </td>
+                        <td>{{ ticket.assigned_to or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if sla_breaches %}
+<div class="card">
+    <div class="card-header fw-bold text-danger">
+        <i class="bi bi-lightning"></i> SLA Breaches ({{ sla_breaches|length }})
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in sla_breaches %}
+                    <tr class="table-danger">
+                        <td>#{{ ticket.id }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>
+                            <span class="badge priority-{{ ticket.priority.value }}">
+                                {{ ticket.priority.value.upper() }}
+                            </span>
+                        </td>
+                        <td>{{ ticket.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
